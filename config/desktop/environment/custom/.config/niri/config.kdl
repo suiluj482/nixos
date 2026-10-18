@@ -101,7 +101,8 @@ binds {
     Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "hyprlock"; }
     Mod+E hotkey-overlay-title="Power Menu" {spawn "qs" "ipc" "call" "powerMenu" "toggle"; }
 
-    Super+V hotkey-overlay-title="Clipboard History" { spawn "bash" "-c" "cliphist list | fuzzel --dmenu --width 80 | cliphist decode | wl-copy"; }
+    // Super+V hotkey-overlay-title="Clipboard History" { spawn "bash" "-c" "cliphist list | fuzzel --dmenu --width 80 | cliphist decode | wl-copy"; }
+    Super+V hotkey-overlay-title="Clipboard History" { spawn "huffi" "-q" "\\cliphist "; }
     // launch
     Mod+T hotkey-overlay-title="Termianl" { spawn "kitty"; }
     // Mod+D hotkey-overlay-title="Launcher" { spawn "rofi" "-show" "drun"; }

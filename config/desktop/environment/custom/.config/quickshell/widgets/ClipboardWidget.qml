@@ -40,7 +40,7 @@ Item {
     anchors.fill: parent
     hoverEnabled: true
     onClicked: {
-      Quickshell.execDetached(["bash", "-c", "cliphist list | fuzzel --dmenu --width 80 | cliphist decode | wl-copy"])
+      Quickshell.execDetached(["huffi", "-q", "\\cliphist "])
     }
   }
 }
