@@ -67,11 +67,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1793714906,
-        "narHash": "sha256-KKQ4KKzr4n62mkmpnXRF+jpWxhT5vKVPB/KLIS+NHVE=",
+        "lastModified": 1793892120,
+        "narHash": "sha256-dAKB4GtI72Qb5mJvyC+v9fqgcfdmMvqbayZjAajHowo=",
         "owner": "suiluj482",
         "repo": "huffi",
-        "rev": "dcef2ccdd16f024bc4b7c6879612f9b1e0d58db7",
+        "rev": "fef66cf633d9cc8aeac6dddf0c3e45a3916fa0d0",
         "type": "github"
       },
       "original": {
