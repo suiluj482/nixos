@@ -38,10 +38,6 @@
     plymouth = {
       enable = true;
     };
-    initrd = {
-      verbose = false;
-      systemd.enable = true;
-    };
     consoleLogLevel = 3;
     kernelParams = [
       "quiet"

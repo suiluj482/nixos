@@ -33,10 +33,6 @@
       enable = true;
       theme = "text";
     };
-    initrd = {
-      verbose = false;
-      systemd.enable = true;
-    };
     consoleLogLevel = 3;
     kernelParams = [
       "quiet"
