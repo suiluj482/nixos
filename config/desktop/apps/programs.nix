@@ -12,7 +12,7 @@
   };
 
 
-  virtualisation.virtualbox.host.enable = true;
+  # virtualisation.virtualbox.host.enable = true;
   environment.systemPackages = [ pkgs.vagrant ];
 
   programs.wireshark = {
@@ -24,7 +24,7 @@ home {
 
   home = {
     file = {
-      ".config/mozilla/firefox/profiles.ini" = {
+      ".config/librewolf/librewolf/profiles.ini" = {
         text = 
         ''
         [Profile0]
@@ -61,42 +61,42 @@ home {
 
     packages = with pkgs; [
       #browser
-      firefox
+      librewolf
       (pkgs.makeDesktopItem {
         name = "firewolf";
-        exec = "firefox";
+        exec = "librewolf";
         desktopName = "firewolf";
         categories = [ "Utility" ];
         terminal = false;
-        icon = "firefox";
+        icon = "librewolf";
       })
       (pkgs.makeDesktopItem {
         name = "wolf";
-        exec = "firefox";
+        exec = "librewolf";
         desktopName = "wolf";
         categories = [ "Utility" ];
         terminal = false;
-        icon = "firefox";
+        icon = "librewolf";
       })
       (pkgs.makeDesktopItem {
         name = "bankingFirefox";
-        exec = "firefox -no-remote -P banking";
+        exec = "librewolf -no-remote -P banking";
         startupWMClass = "bankingFirefox";
         desktopName = "bankingFirefox";
         categories = [ "Utility" ];
         terminal = false;
-        icon = "firefox";
+        icon = "librewolf";
       })
       (pkgs.makeDesktopItem {
         name = "drmFirefox";
-        exec = "firefox -no-remote -P drm";
+        exec = "librewolf -no-remote -P drm";
         startupWMClass = "drmFirefox";
         desktopName = "drmFirefox";
         categories = [ "Utility" ];
         terminal = false;
-        icon = "firefox";
+        icon = "librewolf";
       })
-      brave
+      # brave
 
       # Uni
       # zotero
@@ -120,7 +120,7 @@ home {
       keepassxc
       # bitwarden-desktop
       ente-auth
-      nextcloud-client
+      # nextcloud-client
 
       #sozial
       stable.element-desktop
@@ -130,6 +130,7 @@ home {
 
       gimp
       xournalpp
+      typst
 
       # kicad
       unityhub

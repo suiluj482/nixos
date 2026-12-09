@@ -9,6 +9,10 @@
   environment.systemPackages = with pkgs; [
     # lutris
   ];
+
+  # # terraria
+  # networking.firewall.allowedUDPPorts = [ 7777 ];
+  # networking.firewall.allowedTCPPorts = [ 7777 ];
 } // 
 home {
   home.packages = with pkgs; [

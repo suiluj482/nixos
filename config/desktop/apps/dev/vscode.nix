@@ -1,9 +1,10 @@
 { inputs, config, lib, pkgs, home, ...}:
 
 home {
-  # home.packages = with pkgs; [
-  #   ltex-ls-plus
-  # ];
+  home.packages = with pkgs; [
+    # ltex-ls-plus
+    # jdk21
+  ];
   programs.vscodium = {
     enable = true;
     package = pkgs.vscodium-fhs;
@@ -18,11 +19,10 @@ home {
             usernamehw.errorlens
             mkhl.direnv
 
-            valentjn.vscode-ltex
-
             # language specific
+            myriad-dreamin.tinymist
             james-yu.latex-workshop
-            # ltex-plus.vscode-ltex-plus
+            ltex-plus.vscode-ltex-plus
             tamasfe.even-better-toml
             nefrob.vscode-just-syntax
 
@@ -30,14 +30,18 @@ home {
             rust-lang.rust-analyzer
             llvm-vs-code-extensions.vscode-clangd
             redhat.java
+            scala-lang.scala
+            scalameta.metals
             ms-python.python
             ms-pyright.pyright
             golang.go
+            yzhang.markdown-all-in-one
           ]) ++ 
           (with pkgs.vscode-marketplace; [ 
             uctakeoff.vscode-counter
 
             # language specific
+            maziac.asm-code-lens
             spadin.zmk-tools
             plorefice.devicetree
             trond-snekvik.kconfig-lang
