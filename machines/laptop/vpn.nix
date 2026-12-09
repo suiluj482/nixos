@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  services.tailscale.enable = true;
+  
 #   boot.extraModulePackages = [ config.boot.kernelPackages.wireguard ];
 #   environment.systemPackages = [ pkgs.wireguard-tools ];
 

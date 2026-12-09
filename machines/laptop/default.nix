@@ -7,7 +7,7 @@
 
     ../../config
 
-    ./wireguard.nix
+    ./vpn.nix
   ];
 
 }
