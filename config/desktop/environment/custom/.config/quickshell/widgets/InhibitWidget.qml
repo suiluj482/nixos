@@ -8,6 +8,7 @@ import "../services"
 
 Item {
   id: root
+  property string popupName: "inhibit-" + Math.random().toString(36).slice(2, 10)
 
   implicitWidth: row.implicitWidth + 16
   implicitHeight: 28
@@ -162,7 +163,7 @@ Item {
     id: mouseArea
     anchors.fill: parent
     hoverEnabled: true
-    onClicked: PopupState.toggle("inhibit")
+    onClicked: PopupState.toggle(root.popupName)
   }
 
   PopupWindow {
@@ -170,12 +171,13 @@ Item {
     grabFocus: true
     anchor.item: root
     anchor.edges: Edges.Bottom
+    screen: root.Window.window?.screen
     implicitWidth: 320
     implicitHeight: content.implicitHeight + 16
     color: "transparent"
 
-    Component.onCompleted: PopupState.register("inhibit", popup)
-    Component.onDestruction: PopupState.unregister("inhibit")
+    Component.onCompleted: PopupState.register(root.popupName, popup)
+    Component.onDestruction: PopupState.unregister(root.popupName)
 
     onVisibleChanged: {
       if (visible) refreshInhibitors()

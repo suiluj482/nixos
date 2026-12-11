@@ -62,7 +62,7 @@ homeContext ({ config, inputs, ...}: {
           }
         ];
         home-assistant.extra = {
-          token_file = paths.data + "/home-assistant-token";
+          token_file = paths.data + "/secrets/home-assistant-token";
           url = "https://home.jschuchert.de";
         };
       };

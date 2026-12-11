@@ -12,6 +12,7 @@ Loader {
 
     sourceComponent: Item {
         id: root
+        property string popupName: "network-" + Math.random().toString(36).slice(2, 10)
 
         implicitWidth: row.implicitWidth + 16
         implicitHeight: 28
@@ -91,7 +92,7 @@ Loader {
             id: mouseArea
             anchors.fill: parent
             hoverEnabled: true
-            onClicked: PopupState.toggle("network")
+            onClicked: PopupState.toggle(root.popupName)
         }
 
         // -- Popup ---------------------------------------------------------------
@@ -100,12 +101,13 @@ Loader {
             grabFocus: true
             anchor.item: root
             anchor.edges: Edges.Bottom
+            screen: root.Window.window?.screen
             implicitWidth: 340
             implicitHeight: content.implicitHeight + 16
             color: "transparent"
 
-            Component.onCompleted: PopupState.register("network", popup)
-            Component.onDestruction: PopupState.unregister("network")
+            Component.onCompleted: PopupState.register(root.popupName, popup)
+            Component.onDestruction: PopupState.unregister(root.popupName)
 
             Rectangle {
                 anchors.fill: parent

@@ -2,29 +2,36 @@ import Quickshell
 import QtQuick
 import "../services"
 
-PanelWindow {
-  anchors {
-    top: true
-    bottom: true
-    right: true
-  }
-  exclusiveZone: 0
-  implicitWidth: 6
-  color: "transparent"
+Variants {
+  model: Quickshell.screens
 
-  Item {
-    anchors.fill: parent
-    MouseArea {
+  PanelWindow {
+    required property var modelData
+    screen: modelData
+
+    anchors {
+      top: true
+      bottom: true
+      right: true
+    }
+    exclusiveZone: 0
+    implicitWidth: 6
+    color: "transparent"
+
+    Item {
       anchors.fill: parent
-      hoverEnabled: true
+      MouseArea {
+        anchors.fill: parent
+        hoverEnabled: true
 
-      onClicked: NiriService.focusColumnRight()
-      onWheel: (wheel) => {
-        if (wheel.angleDelta.y > 0)
-          NiriService.focusWorkspaceUp()
-        else
-          NiriService.focusWorkspaceDown()
-        wheel.accepted = true
+        onClicked: NiriService.focusColumnRight()
+        onWheel: (wheel) => {
+          if (wheel.angleDelta.y > 0)
+            NiriService.focusWorkspaceUp()
+          else
+            NiriService.focusWorkspaceDown()
+          wheel.accepted = true
+        }
       }
     }
   }

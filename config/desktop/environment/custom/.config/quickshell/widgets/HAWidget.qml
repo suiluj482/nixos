@@ -12,6 +12,7 @@ Loader {
 
     sourceComponent: Item {
         id: root
+        property string popupName: "ha-" + Math.random().toString(36).slice(2, 10)
 
         implicitWidth: layout.implicitWidth + 16
         implicitHeight: 28
@@ -45,7 +46,7 @@ Loader {
           id: mouseArea
           anchors.fill: parent
           hoverEnabled: true
-          onClicked: PopupState.toggle("ha")
+          onClicked: PopupState.toggle(root.popupName)
         }
 
         PopupWindow {
@@ -53,12 +54,13 @@ Loader {
           grabFocus: true
           anchor.item: root
           anchor.edges: Edges.Bottom
+          screen: root.Window.window?.screen
           implicitWidth: 320
           implicitHeight: content.implicitHeight + 16
           color: "transparent"
 
-          Component.onCompleted: PopupState.register("ha", popup)
-          Component.onDestruction: PopupState.unregister("ha")
+          Component.onCompleted: PopupState.register(root.popupName, popup)
+          Component.onDestruction: PopupState.unregister(root.popupName)
 
           Rectangle {
             anchors.fill: parent

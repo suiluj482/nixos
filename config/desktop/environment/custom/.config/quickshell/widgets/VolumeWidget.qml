@@ -10,6 +10,7 @@ import "../services"
 
 Item {
     id: root
+    property string popupName: "volume-" + Math.random().toString(36).slice(2, 10)
 
     implicitWidth: layout.implicitWidth + 16
     implicitHeight: 28
@@ -99,7 +100,7 @@ Item {
 
         onClicked: (mouse) => {
             if (mouse.button === Qt.RightButton) {
-                PopupState.toggle("volume")
+                PopupState.toggle(root.popupName)
             } else {
                 root.toggleMute()
             }
@@ -117,12 +118,13 @@ Item {
         grabFocus: true
         anchor.item: root
         anchor.edges: Edges.Bottom
+        screen: root.Window.window?.screen
         implicitWidth: 300
         implicitHeight: content.implicitHeight + 16
         color: "transparent"
 
-        Component.onCompleted: PopupState.register("volume", popup)
-        Component.onDestruction: PopupState.unregister("volume")
+        Component.onCompleted: PopupState.register(root.popupName, popup)
+        Component.onDestruction: PopupState.unregister(root.popupName)
 
         Rectangle {
             anchors.fill: parent

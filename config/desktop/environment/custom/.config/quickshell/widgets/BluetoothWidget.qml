@@ -12,6 +12,7 @@ Loader {
 
     sourceComponent: Item {
         id: root
+        property string popupName: "bluetooth-" + Math.random().toString(36).slice(2, 10)
 
         implicitWidth: row.implicitWidth + 16
         implicitHeight: 28
@@ -62,7 +63,7 @@ Loader {
             id: mouseArea
             anchors.fill: parent
             hoverEnabled: true
-            onClicked: PopupState.toggle("bluetooth")
+            onClicked: PopupState.toggle(root.popupName)
         }
 
         // -- Popup ---------------------------------------------------------------
@@ -71,12 +72,13 @@ Loader {
             grabFocus: true
             anchor.item: root
             anchor.edges: Edges.Bottom
+            screen: root.Window.window?.screen
             implicitWidth: 320
             implicitHeight: content.implicitHeight + 16
             color: "transparent"
 
-            Component.onCompleted: PopupState.register("bluetooth", popup)
-            Component.onDestruction: PopupState.unregister("bluetooth")
+            Component.onCompleted: PopupState.register(root.popupName, popup)
+            Component.onDestruction: PopupState.unregister(root.popupName)
 
             Rectangle {
                 anchors.fill: parent

@@ -13,6 +13,7 @@ Loader {
 
     sourceComponent: Item {
         id: root
+        property string popupName: "power-" + Math.random().toString(36).slice(2, 10)
 
         implicitWidth: row.implicitWidth + 16
         implicitHeight: 28
@@ -104,7 +105,7 @@ Loader {
             anchors.fill: parent
             hoverEnabled: true
 
-            onClicked: PopupState.toggle("power")
+            onClicked: PopupState.toggle(root.popupName)
         }
 
         // PopUp
@@ -115,14 +116,15 @@ Loader {
 
             anchor.item: root
             anchor.edges: Edges.Bottom
+            screen: root.Window.window?.screen
 
             implicitWidth: 320
             implicitHeight: content.implicitHeight + 16
 
             color: "transparent"
 
-            Component.onCompleted: PopupState.register("power", popup)
-            Component.onDestruction: PopupState.unregister("power")
+            Component.onCompleted: PopupState.register(root.popupName, popup)
+            Component.onDestruction: PopupState.unregister(root.popupName)
 
             Rectangle {
                 anchors.fill: parent
